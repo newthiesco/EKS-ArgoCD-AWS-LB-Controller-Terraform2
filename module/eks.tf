@@ -6,10 +6,10 @@ resource "aws_eks_cluster" "eks" {
   version  = var.cluster-version
 
   vpc_config {
-    subnet_ids              = data.aws_subnets.private_subnets.ids
+    subnet_ids              = [aws_subnet.private-subnet[0].id, aws_subnet.private-subnet[1].id, aws_subnet.private-subnet[2].id]
     endpoint_private_access = var.endpoint-private-access
     endpoint_public_access  = var.endpoint-public-access
-    security_group_ids      = [data.aws_security_group.eks-cluster-sg.id]
+    security_group_ids      = [aws_security_group.eks-cluster-sg.id]
   }
 
 
@@ -21,7 +21,7 @@ resource "aws_eks_cluster" "eks" {
   tags = {
     Name = var.cluster-name
     Env  = var.env
-  } 
+  }
 }
 
 # OIDC Provider
@@ -59,7 +59,7 @@ resource "aws_eks_node_group" "ondemand-node" {
   }
 
 
-  subnet_ids = data.aws_subnets.private_subnets.ids
+  subnet_ids = [aws_subnet.private-subnet[0].id, aws_subnet.private-subnet[1].id, aws_subnet.private-subnet[2].id]
 
   instance_types = var.ondemand_instance_types
   capacity_type  = "ON_DEMAND"
@@ -90,7 +90,7 @@ resource "aws_eks_node_group" "spot-node" {
   }
 
 
-  subnet_ids = data.aws_subnets.private_subnets.ids
+  subnet_ids = [aws_subnet.private-subnet[0].id, aws_subnet.private-subnet[1].id, aws_subnet.private-subnet[2].id]
 
   instance_types = var.spot_instance_types
   capacity_type  = "SPOT"

@@ -1,7 +1,7 @@
+variable "cluster-name" {}
+variable "cidr-block" {}
 variable "vpc-name" {}
 variable "env" {}
-variable "aws-region" {}
-variable "cluster-name" {}
 variable "igw-name" {}
 variable "pub-subnet-count" {}
 variable "pub-cidr-block" {
